@@ -1,21 +1,30 @@
 import { View, StyleSheet } from "react-native";
+import { useRouter } from "expo-router";
+import Pantalla from "../components/Pantalla";
 import Bienvenida from "../components/Bienvenida";
-import { COLORES } from "../constants/colores";
+import BotonBienvenida from "../components/BotonBienvenida";
+import { ESPACIO } from "../constants/espaciado";
 
 export default function Index() {
+  const router = useRouter();
+
   return (
-    <View style={styles.contenedor}>
-      <Bienvenida />
-    </View>
+    <Pantalla>
+      <View style={styles.centro}>
+        <Bienvenida />
+      </View>
+      <BotonBienvenida
+        titulo="COMENZAR"
+        onPress={() => router.push("/asistente")}
+      />
+      <View style={{ height: ESPACIO.chico }} />
+    </Pantalla>
   );
 }
 
 const styles = StyleSheet.create({
-  contenedor: {
+  centro: {
     flex: 1,
-    backgroundColor: COLORES.fondo,
-    alignItems: "center",
     justifyContent: "center",
-    padding: 24,
   },
 });
