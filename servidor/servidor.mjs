@@ -56,6 +56,7 @@ createServer(async (peticion, res) => {
   if (peticion.method === "POST" && peticion.url === "/transcribir") {
     try {
       const audio = await leerCuerpo(peticion);
+      console.log("Audio recibido:", audio.length, "bytes, cabecera:", audio.subarray(4, 8).toString());
       responder(res, 200, { texto: await transcribir(audio) });
     } catch (error) {
       console.error("Error al transcribir:", error.message);
