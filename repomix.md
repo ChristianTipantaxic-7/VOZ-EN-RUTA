@@ -1,5 +1,9 @@
 # Voz en Ruta
 
+## Nombres
+Christian Tipantaxi
+Marco Sibri
+
 ## Descripción de la aplicación
 Voz en Ruta es una aplicación móvil que busca facilitar la solicitud de transporte mediante un asistente de voz, ofreciendo mayor autonomía y accesibilidad a personas con discapacidad visual o movilidad limitada en las manos.
 
