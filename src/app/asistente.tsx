@@ -8,8 +8,14 @@ import { COLORES } from "../constants/colores";
 import { ESPACIO } from "../constants/espaciado";
 
 export default function Asistente() {
-  const { mensajes, escuchando, alternarVoz } = useAsistente();
+  const { mensajes, escuchando, procesando, alternarVoz } = useAsistente();
   const lista = useRef<FlatList>(null);
+
+  const estado = escuchando
+    ? "Escuchando... toca para terminar"
+    : procesando
+      ? "Procesando..."
+      : "Toca para hablar";
 
   return (
     <Pantalla>
@@ -25,9 +31,7 @@ export default function Asistente() {
 
       <View style={styles.zonaVoz}>
         <BotonMicrofono escuchando={escuchando} onPress={alternarVoz} />
-        <Text style={styles.estado}>
-          {escuchando ? "Escuchando..." : "Toca para hablar"}
-        </Text>
+        <Text style={styles.estado}>{estado}</Text>
       </View>
     </Pantalla>
   );
